@@ -1,6 +1,6 @@
 # Лабораторные работы по серверной разработке
 
-**Автор:** [Nadia Yanchuk](https://github.com/NadiaYanchuk)
+**Автор:** [Nadejda Ianciuc (IAFR2302)](https://github.com/NadiaYanchuk)
 
 ## Лабораторные №1 и №2
 
@@ -40,8 +40,8 @@
 ```text
 .
 ├── README.md
-├── lab3_express_ejs_middleware/                 # CRUD курсов, массив, поиск и фильтрация
-├── lab4_postgresql_sequelize_crud/                 # PostgreSQL, курсы и преподаватели, статистика
+├── lab3_express_ejs_middleware/              # CRUD курсов, массив, поиск и фильтрация
+├── lab4_postgresql_sequelize_crud/           # PostgreSQL, курсы и преподаватели, статистика
 └── lab5_auth_roles_socketio/                 # Пользователи, роли, защищённый CRUD, WebSocket
 ```
 
