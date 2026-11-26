@@ -1,0 +1,67 @@
+<%- include('partials/header') %>
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Обзор базы данных</p>
+        <h1>Статистика</h1>
+        <p class="subtitle">Сводные данные о курсах и преподавателях.</p>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <span>Преподавателей</span>
+        <strong><%= teacherCount %></strong>
+    </div>
+    <div class="stat-card">
+        <span>Курсов</span>
+        <strong><%= courseCount %></strong>
+    </div>
+    <div class="stat-card stat-card-wide">
+        <span>Больше всего курсов</span>
+        <% if (topTeacher && Number(topTeacher.get('courseCount')) > 0) { %>
+            <strong class="stat-name"><%= topTeacher.name %></strong>
+            <small><%= topTeacher.get('courseCount') %> курсов</small>
+        <% } else { %>
+            <strong class="stat-name">Нет данных</strong>
+        <% } %>
+    </div>
+</div>
+
+<div class="stats-columns">
+    <section>
+        <h2>Курсы по семестрам</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>Семестр</th><th>Количество курсов</th></tr></thead>
+                <tbody>
+                <% semesterStats.forEach(item => { %>
+                    <tr><td><%= item.semester %></td><td><%= item.count %></td></tr>
+                <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <section>
+        <h2>Курсы по преподавателям</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>Преподаватель</th><th>Количество курсов</th></tr></thead>
+                <tbody>
+                <% if (teacherStats.length > 0) { %>
+                    <% teacherStats.forEach(teacher => { %>
+                        <tr>
+                            <td><a href="/teachers/<%= teacher.id %>"><%= teacher.name %></a></td>
+                            <td><%= teacher.get('courseCount') %></td>
+                        </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr><td colspan="2">Нет данных</td></tr>
+                <% } %>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<%- include('partials/footer') %>

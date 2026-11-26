@@ -1,0 +1,50 @@
+<%- include('../partials/header') %>
+
+<a class="back-link" href="/courses">← Вернуться к списку курсов</a>
+<div class="form-card">
+    <p class="eyebrow">Новая дисциплина</p>
+    <h1>Добавление курса</h1>
+    <p class="subtitle">Заполните информацию об учебном курсе.</p>
+
+    <% if (errors.length > 0) { %>
+        <div class="error-summary" role="alert">
+            <strong>Исправьте следующие ошибки:</strong>
+            <ul>
+                <% errors.forEach(error => { %>
+                    <li><%= error %></li>
+                <% }) %>
+            </ul>
+        </div>
+    <% } %>
+
+    <form class="course-form" action="/courses" method="POST">
+        <div class="form-group">
+            <label for="title">Название дисциплины</label>
+            <input id="title" name="title" type="text" value="<%= course.title %>" required>
+        </div>
+        <div class="form-group">
+            <label for="teacher">Преподаватель</label>
+            <input id="teacher" name="teacher" type="text" value="<%= course.teacher %>" required>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="credits">Количество кредитов</label>
+                <input id="credits" name="credits" type="number" min="1" step="0.5" value="<%= course.credits %>" required>
+            </div>
+            <div class="form-group">
+                <label for="semester">Семестр</label>
+                <input id="semester" name="semester" type="number" min="1" max="8" step="1" value="<%= course.semester %>" required>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="description">Описание</label>
+            <textarea id="description" name="description" rows="5" required><%= course.description %></textarea>
+        </div>
+        <div class="form-actions">
+            <button class="button button-primary" type="submit">Добавить курс</button>
+            <a class="button button-secondary" href="/courses">Отмена</a>
+        </div>
+    </form>
+</div>
+
+<%- include('../partials/footer') %>

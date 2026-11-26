@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitle %> | Course Manager</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="brand" href="/courses">Course Manager</a>
+        <nav class="main-nav" aria-label="Основная навигация">
+            <a href="/courses">Курсы</a>
+            <a href="/teachers">Преподаватели</a>
+            <% if (currentUser) { %>
+                <a href="/statistics">Статистика</a>
+                <% if (currentUser.role === 'admin') { %>
+                    <a href="/courses/new">Добавить курс</a>
+                    <a href="/teachers/new">Добавить преподавателя</a>
+                <% } %>
+            <% } %>
+        </nav>
+        <nav class="auth-nav" aria-label="Пользователь">
+            <% if (currentUser) { %>
+                <a class="user-name" href="/profile"><%= currentUser.name %></a>
+                <a href="/profile">Профиль</a>
+                <form action="/logout" method="POST">
+                    <button type="submit">Выход</button>
+                </form>
+            <% } else { %>
+                <a href="/login">Вход</a>
+                <a href="/register">Регистрация</a>
+            <% } %>
+        </nav>
+    </div>
+</header>
+<main class="container page-content">

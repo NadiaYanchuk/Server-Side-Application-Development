@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+
+<div class="form-card auth-card">
+    <p class="eyebrow">Новый аккаунт</p>
+    <h1>Регистрация</h1>
+    <p class="subtitle">Новый пользователь получает роль user.</p>
+
+    <% if (errors.length > 0) { %>
+        <div class="error-summary" role="alert">
+            <strong>Исправьте следующие ошибки:</strong>
+            <ul>
+                <% errors.forEach(error => { %><li><%= error %></li><% }) %>
+            </ul>
+        </div>
+    <% } %>
+
+    <form class="course-form" action="/register" method="POST">
+        <div class="form-group">
+            <label for="name">Имя</label>
+            <input id="name" name="name" type="text" minlength="2" value="<%= formData.name %>" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" value="<%= formData.email %>" autocomplete="email" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Пароль</label>
+            <input id="password" name="password" type="password" minlength="6" autocomplete="new-password" required>
+        </div>
+        <div class="form-group">
+            <label for="passwordConfirmation">Подтверждение пароля</label>
+            <input id="passwordConfirmation" name="passwordConfirmation" type="password" minlength="6" autocomplete="new-password" required>
+        </div>
+        <button class="button button-primary" type="submit">Зарегистрироваться</button>
+    </form>
+    <p class="auth-switch">Уже есть аккаунт? <a href="/login">Войти</a></p>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,55 @@
+<%- include('../partials/header') %>
+
+<a class="back-link" href="/courses/<%= course.id %>">← Вернуться к информации о курсе</a>
+<div class="form-card">
+    <p class="eyebrow">Курс №<%= course.id %></p>
+    <h1>Редактирование курса</h1>
+    <p class="subtitle">Измените данные курса и сохраните результат.</p>
+
+    <% if (errors.length > 0) { %>
+        <div class="error-summary" role="alert">
+            <strong>Исправьте следующие ошибки:</strong>
+            <ul>
+                <% errors.forEach(error => { %>
+                    <li><%= error %></li>
+                <% }) %>
+            </ul>
+        </div>
+    <% } %>
+
+    <form class="course-form" action="/courses/<%= course.id %>/edit" method="POST">
+        <div class="form-group">
+            <label for="title">Название дисциплины</label>
+            <input id="title" name="title" type="text" value="<%= course.title %>" required>
+        </div>
+        <div class="form-group">
+            <label for="teacherId">Преподаватель</label>
+            <select id="teacherId" name="teacherId" required>
+                <option value="">Выберите преподавателя</option>
+                <% teachers.forEach(teacher => { %>
+                    <option value="<%= teacher.id %>" <%= String(course.teacherId) === String(teacher.id) ? 'selected' : '' %>><%= teacher.name %> · <%= teacher.department %></option>
+                <% }) %>
+            </select>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="credits">Количество кредитов</label>
+                <input id="credits" name="credits" type="number" min="1" step="1" value="<%= course.credits %>" required>
+            </div>
+            <div class="form-group">
+                <label for="semester">Семестр</label>
+                <input id="semester" name="semester" type="number" min="1" max="8" step="1" value="<%= course.semester %>" required>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="description">Описание</label>
+            <textarea id="description" name="description" rows="5" required><%= course.description %></textarea>
+        </div>
+        <div class="form-actions">
+            <button class="button button-edit" type="submit">Сохранить изменения</button>
+            <a class="button button-secondary" href="/courses/<%= course.id %>">Отмена</a>
+        </div>
+    </form>
+</div>
+
+<%- include('../partials/footer') %>

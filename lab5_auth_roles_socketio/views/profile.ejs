@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+
+<div class="form-card profile-card">
+    <p class="eyebrow">Личный кабинет</p>
+    <h1>Профиль пользователя</h1>
+    <dl class="profile-details">
+        <div><dt>Имя</dt><dd><%= user.name %></dd></div>
+        <div><dt>Email</dt><dd><%= user.email %></dd></div>
+        <div><dt>Роль</dt><dd><span class="role-badge"><%= user.role %></span></dd></div>
+        <div><dt>Дата регистрации</dt><dd><%= new Date(user.createdAt).toLocaleString('ru-RU') %></dd></div>
+        <div><dt>Последний вход</dt><dd><%= user.lastLogin ? new Date(user.lastLogin).toLocaleString('ru-RU') : 'Ещё не зафиксирован' %></dd></div>
+    </dl>
+</div>
+
+<%- include('partials/footer') %>

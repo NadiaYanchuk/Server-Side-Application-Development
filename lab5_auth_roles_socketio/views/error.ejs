@@ -1,0 +1,10 @@
+<%- include('partials/header') %>
+
+<section class="status-card">
+    <p class="status-code"><%= statusCode %></p>
+    <h1>Не удалось обработать запрос</h1>
+    <p><%= errorMessage %></p>
+    <a class="button button-primary" href="/courses">Перейти к списку курсов</a>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,44 @@
+<%- include('../partials/header') %>
+
+<a class="back-link" href="/teachers/<%= teacher.id %>">← Вернуться к информации о преподавателе</a>
+<div class="form-card">
+    <p class="eyebrow">Преподаватель №<%= teacher.id %></p>
+    <h1>Редактирование преподавателя</h1>
+    <p class="subtitle">Email не должен совпадать с email другого преподавателя.</p>
+
+    <% if (errors.length > 0) { %>
+        <div class="error-summary" role="alert">
+            <strong>Исправьте следующие ошибки:</strong>
+            <ul>
+                <% errors.forEach(error => { %>
+                    <li><%= error %></li>
+                <% }) %>
+            </ul>
+        </div>
+    <% } %>
+
+    <form class="course-form" action="/teachers/<%= teacher.id %>/edit" method="POST">
+        <div class="form-group">
+            <label for="name">Имя</label>
+            <input id="name" name="name" type="text" value="<%= teacher.name %>" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" value="<%= teacher.email %>" required>
+        </div>
+        <div class="form-group">
+            <label for="department">Кафедра</label>
+            <input id="department" name="department" type="text" value="<%= teacher.department %>" required>
+        </div>
+        <div class="form-group">
+            <label for="academicDegree">Учёная степень</label>
+            <input id="academicDegree" name="academicDegree" type="text" value="<%= teacher.academicDegree %>" required>
+        </div>
+        <div class="form-actions">
+            <button class="button button-edit" type="submit">Сохранить изменения</button>
+            <a class="button button-secondary" href="/teachers/<%= teacher.id %>">Отмена</a>
+        </div>
+    </form>
+</div>
+
+<%- include('../partials/footer') %>

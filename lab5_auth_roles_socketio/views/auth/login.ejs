@@ -1,0 +1,34 @@
+<%- include('../partials/header') %>
+
+<div class="form-card auth-card">
+    <p class="eyebrow">Личный кабинет</p>
+    <h1>Вход</h1>
+    <p class="subtitle">Введите email и пароль от своего аккаунта.</p>
+
+    <% if (registered) { %>
+        <div class="success-message" role="status">Регистрация успешно завершена. Теперь вы можете войти.</div>
+    <% } %>
+
+    <% if (errors.length > 0) { %>
+        <div class="error-summary" role="alert">
+            <ul>
+                <% errors.forEach(error => { %><li><%= error %></li><% }) %>
+            </ul>
+        </div>
+    <% } %>
+
+    <form class="course-form" action="/login" method="POST">
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" value="<%= email %>" autocomplete="email" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Пароль</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="button button-primary" type="submit">Войти</button>
+    </form>
+    <p class="auth-switch">Нет аккаунта? <a href="/register">Зарегистрироваться</a></p>
+</div>
+
+<%- include('../partials/footer') %>
